@@ -25,4 +25,4 @@ every build is upgradeable.
 tailscale apt repo. All other mandatory deps are in Debian/Ubuntu main and
 auto-resolve.
 
-History lives in this repo's `CHANGELOG/` (one file per month).
+History is this repo's `git log`: one squash commit per PR, carrying its body, at its CalVer tag.
