@@ -1,8 +1,10 @@
 # AGENTS.md — opencharly/pkg-debian
 
-Native DEB packaging for the `charly` CLI (Debian + Ubuntu; ONE source serves
-both). The repo owns the `debian/` packaging tree that builds the `opencharly`
-`.deb` (the `charly` CLI at `/usr/bin/charly`).
+Debian/Ubuntu packaging material for the `charly` CLI. The repo holds the `debian/`
+debhelper tree; the `.deb` that ships is built by the `charly release-package` command
+plugin (nFPM) from the charly release binary and `packaging/charly.yml`'s `packaging:`
+section, through `opencharly/.github`'s shared `package-build.yml` workflow that
+`opencharly/charly-debian` calls.
 
 Canonical files:
 
@@ -26,13 +28,14 @@ Canonical files:
 
 ## Build / validate / test
 
-- `task pkg:debian` — builds a downloadable `.deb` into `dist/` (the release
-  artifact path).
-- The **localpkg deploy** path builds the `.deb` on the host (in a debian
-  container) and `apt-get install`s it onto a Debian/Ubuntu `target: vm` /
-  `target: local` — both paths share the SAME
-  `distro.debian.format.deb.local_pkg.build_template` in charly's embedded
-  vocabulary.
+- Release build: `charly release-package --formats deb` (the nFPM command plugin),
+  run by `opencharly/.github`'s `package-build.yml` workflow from
+  `opencharly/charly-debian`'s `build.yml`; the output is published at
+  opencharly.github.io/charly-debian.
+- The **localpkg deploy** path installs that published `.deb` with `apt-get` on a
+  Debian/Ubuntu `target: vm` / `target: local`
+  (`distro.debian.format.deb.local_pkg` in charly's embedded vocabulary).
+- There is no local build task in this repository.
 - The merge gate is the **org-wide** `charly/pr-validator` (required check
   `validate / validate`, defined in `opencharly/.github`); this repo carries no
   per-repo candy gate.
@@ -43,8 +46,8 @@ Canonical files:
   `Depends:` (all must be in Debian/Ubuntu main so they auto-resolve); the
   situational tools (docker, nvidia, kubectl, cloudflared, gvisor-tap-vsock) are
   `Suggests:`. Tailscale stays out of `Depends:` by design.
-- The binary + plugins are prebuilt and copied into the source tree by the shared
-  build_template; there is no compile step in `debian/rules`.
+- The binary + plugins are prebuilt into the source tree as `./charly` and `./plugins/*`;
+  there is no compile step in `debian/rules`.
 
 ## Landing
 

@@ -1,9 +1,9 @@
 #!/usr/bin/make -f
-# The packaged charly binary AND the welded command plugins are prebuilt (copied into
-# the source tree as ./charly + ./plugins/ by the build.yml deb build_template) and
-# installed via debian/opencharly.install (charly → /usr/bin, plugins → /usr/lib/charly/
-# plugins so `charly doctor`/`clean`/`vm`/… resolve project-less). There is no compile
-# step, no shared-lib scan, and no strip/dwz on the Go binaries.
+# The packaged charly binary AND the welded command plugins are prebuilt in the source
+# tree as ./charly + ./plugins/ and installed via debian/opencharly.install (charly →
+# /usr/bin, plugins → /usr/lib/charly/plugins so `charly doctor`/`clean`/`vm`/… resolve
+# project-less). There is no compile step, no shared-lib scan, and no strip/dwz on the
+# Go binaries.
 %:
 	dh $@
 
