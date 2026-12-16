@@ -1,24 +1,22 @@
 # opencharly-debian — native DEB packaging for `charly` (Debian + Ubuntu)
 
-`debian/` builds the `opencharly` `.deb` (the `charly` CLI at `/usr/bin/charly`) for
-Debian and Ubuntu. ONE source serves both (Ubuntu inherits Debian's `deb`
-format).
+The `opencharly` `.deb` (the `charly` CLI at `/usr/bin/charly`) for Debian and Ubuntu is
+built by the `charly release-package` command plugin (nFPM) from the charly release binary
+and `packaging/charly.yml`'s `packaging:` section. `opencharly/charly-debian` runs it
+through `opencharly/.github`'s shared `package-build.yml` workflow and publishes the
+result at opencharly.github.io/charly-debian; ONE source serves both distros (Ubuntu
+inherits Debian's `deb` format).
 
-Consumed two ways, both through the SAME
-`distro.debian.format.deb.local_pkg.build_template` in the embedded build
-vocabulary (`charly/charly.yml`):
-
-- **localpkg deploy** — `charly deploy` / `charly update` / `charly eval run` to a `target:
-  vm` (or `target: local`) Debian/Ubuntu target builds this `.deb` on the host
-  (in a debian container) and `apt-get install`s it onto the target,
+- **localpkg deploy** — `charly deploy` / `charly update` / `charly eval run` to a
+  `target: vm` (or `target: local`) Debian/Ubuntu target installs the published `.deb`
+  with `apt-get` (`distro.debian.format.deb.local_pkg` in charly's embedded vocabulary),
   auto-resolving the mandatory deps.
-- **release artifacts** — `task pkg:debian` builds a downloadable `.deb` into
-  `dist/`.
+- **release artifacts** — the `charly-debian` build workflow runs
+  `charly release-package --formats deb`.
 
-The build_template copies a prebuilt `charly` binary into the source tree as `./charly`
-(installed via `debian/opencharly.install`) and rewrites `debian/changelog`'s
-version to the binary's CalVer, so `dpkg -s opencharly` matches `charly version` and
-every build is upgradeable.
+The `debian/` tree in this repository is a debhelper packaging tree: it installs a
+prebuilt `./charly` and `./plugins/*` via `debian/opencharly.install` (no compile step in
+`debian/rules`). The `charly release-package` build does not read it.
 
 **Tailscale is intentionally NOT a `Depends:`** — it is not in Debian main. The
 `charly` layer (`candy/charly/candy.yml`) supplies tailscale for Debian/Ubuntu via the
